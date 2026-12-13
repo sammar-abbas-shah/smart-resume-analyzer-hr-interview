@@ -1,106 +1,141 @@
-# Smart Resume Analyzer — AI HR Interview
+# Smart Resume Analyzer — CV Analyzer with AI-Powered HR Interviews
 
-A mobile recruitment app where job seekers upload a resume, get an instant match score against a job's requirements, and take a short AI-led HR interview. Recruiters post jobs, review candidates and shortlist or reject them.
+Complete full-stack recruitment platform built with **React Native CLI (JSX)** (Android & iOS — converted from the original Flutter frontend), **Python FastAPI**, **SQLite**, and a **trained NLP/ML resume classification & matching model** trained on your uploaded `Resume.csv` dataset (2,484 resumes across 24 job categories).
 
-This repository holds the **UI design** (17 mobile screens built in Google Stitch) and the **database design** (ERD with 6 tables).
-
----
-
-## Design (`/design`)
-
-17 simple, single-purpose screens in one green-and-white style, all at a 390 × 844 phone width.
-
-- `design/Smart_Resume_Analyzer_Screens.pdf` — all 17 screens in one PDF
-- `design/screens/` — one PNG preview per screen (Audit and Resume Preview are shown full length)
-- `design/stitch-source/` — source code exported from Stitch (one `code.html` per screen) and the design system notes
-
-### Job seeker flow
-
-<table>
-  <tr>
-    <td align="center"><img src="design/screens/01_sign_in.png" width="150"><br><sub>1. Sign In</sub></td>
-    <td align="center"><img src="design/screens/02_sign_up.png" width="150"><br><sub>2. Sign Up</sub></td>
-    <td align="center"><img src="design/screens/03_applicant_home.png" width="150"><br><sub>3. Applicant Home</sub></td>
-    <td align="center"><img src="design/screens/04_available_jobs.png" width="150"><br><sub>4. Available Jobs</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="design/screens/05_upload_resume.png" width="150"><br><sub>5. Upload Resume</sub></td>
-    <td align="center"><img src="design/screens/06_ai_interview.png" width="150"><br><sub>6. AI Interview</sub></td>
-    <td align="center"><img src="design/screens/07_interview_result.png" width="150"><br><sub>7. Interview Result</sub></td>
-    <td align="center"><img src="design/screens/08_profile.png" width="150"><br><sub>8. Profile</sub></td>
-  </tr>
-</table>
-
-### Recruiter flow
-
-<table>
-  <tr>
-    <td align="center"><img src="design/screens/09_hr_dashboard.png" width="150"><br><sub>9. HR Dashboard</sub></td>
-    <td align="center"><img src="design/screens/10_my_jobs.png" width="150"><br><sub>10. My Jobs</sub></td>
-    <td align="center"><img src="design/screens/11_post_new_job.png" width="150"><br><sub>11. Post New Job</sub></td>
-    <td align="center"><img src="design/screens/12_candidate_review.png" width="150"><br><sub>12. Candidate Review</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="design/screens/13_candidate_details.png" width="150"><br><sub>13. Candidate Details</sub></td>
-    <td align="center"><img src="design/screens/14_rejected_candidates.png" width="150"><br><sub>14. Rejected Candidates</sub></td>
-    <td align="center"><img src="design/screens/15_reason_for_rejection.png" width="150"><br><sub>15. Reason for Rejection</sub></td>
-    <td align="center"><img src="design/screens/16_audit.png" width="150"><br><sub>16. Audit</sub></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="design/screens/17_resume_preview.png" width="150"><br><sub>17. Resume Preview (job seeker and recruiter)</sub></td>
-  </tr>
-</table>
-
-Rejected candidates are shown under the **Rejected** tab with a reason. The **Audit** screen explains every decision: what the job required, what was found in the resume, who decided and when, plus a fairness check (gender, name, photo, age and academic institution are not used). **Resume Preview** shows a sample resume with the extracted degree, skills, experience and city highlighted.
+## Visual Identity
+Preserves the exact theme and layout from `Smart_Resume_Analyzer_UI_Screens.pdf`:
+- Primary Emerald (`#2EB67D`), Dark Emerald (`#137A4D`), Soft Mint (`#E6F7EE`)
+- Warm Off-White Canvas (`#F6F5F0`), White Bordered Cards (`#FFFFFF` / `#E6E4DD`)
+- Responsive Desktop Sidebar + Emerald Top Bar and Mobile Drawer + Emerald Bottom Navigation Bar
+- Separate, strictly role-guarded **HR / Recruiter** and **Jobseeker** workspaces
 
 ---
 
-## Database (`/database`)
+## Project Structure
 
-`database/Smart_Resume_Analyzer_ERD_v5.png` — the ERD, matched to the 17 screens above.
-
-![ERD](database/Smart_Resume_Analyzer_ERD_v5.png)
-
-| Table | What it stores |
-|-------|----------------|
-| `USERS` | Name, email, password hash and role (job seeker or recruiter) |
-| `JOBS` | Job title, required degree, skills, min and max experience, city and status |
-| `RESUMES` | The uploaded resume file (PDF, DOCX, JPG or PNG) and the details read from it |
-| `APPLICATIONS` | A job seeker applying to a job: match score, four match checks, status, and the decision (reason, who decided, when) |
-| `INTERVIEW_SESSIONS` | One AI interview per application: progress and scores |
-| `INTERVIEW_QUESTIONS` | Each question asked and the candidate's answer |
-
----
-
-## How the app works
-
-1. A person signs up as a **job seeker** or a **recruiter**
-2. A recruiter posts a job (title, degree, skills, min and max experience, city)
-3. A job seeker picks a job, uploads a resume (PDF, DOCX, JPG or PNG) and sees an instant match score
-4. The job seeker takes a short AI interview (5 questions)
-5. The interview is scored (technical, communication, overall)
-6. The recruiter reviews candidates, then shortlists or rejects them with a reason (for example over-qualified)
-7. Every decision can be checked on the Audit screen
-
----
-
-## Repository structure
-
-```
-smart-resume-analyzer-hr-interview/
+```text
+smart_resume_analyzer_project/
 ├── README.md
-├── design/
-│   ├── Smart_Resume_Analyzer_Screens.pdf
-│   ├── screens/            17 PNG previews
-│   └── stitch-source/      Stitch code for each screen + design system notes
-└── database/
-    └── Smart_Resume_Analyzer_ERD_v5.png
+├── ml/
+│   ├── train_model.py                      # Trains TF-IDF + Multinomial Logistic Regression on Resume.csv
+│   └── artifacts/
+│       ├── resume_classifier_model.npz     # Pre-trained weights, IDF & category centroids (2,484 resumes)
+│       ├── resume_classifier_meta.json     # Vocabulary, 24 classes & top keywords
+│       └── training_report.json            # Full per-class Precision/Recall/F1 metrics
+├── backend/
+│   ├── requirements.txt
+│   ├── run.py                              # FastAPI Uvicorn server entry point
+│   ├── app/
+│   │   ├── main.py                         # FastAPI app + CORS + routers
+│   │   ├── config.py                       # Paths, JWT config, upload limits
+│   │   ├── constants.py                    # Dependent Qualification -> Subject map, Experience, Universities
+│   │   ├── schema.sql                      # Normalized 11-table SQLite relational schema
+│   │   ├── database.py                     # SQLite init + realistic demo seed data
+│   │   ├── auth.py                         # PBKDF2 password hashing, JWT HS256, recovery codes, RBAC guards
+│   │   ├── schemas.py                      # Pydantic request validation models
+│   │   ├── services/
+│   │   │   ├── ml_inference.py             # Loads trained ML artifacts for category & semantic matching
+│   │   │   ├── cv_extractor.py             # PDF/DOCX/TXT text & NLP entity extraction
+│   │   │   ├── cv_analyzer.py              # Connects HR Job Requirements <-> CV + Restricted Institution Flagging
+│   │   │   └── interview_engine.py         # Randomized AI interview question generator & answer evaluator
+│   │   └── routers/
+│   │       ├── auth_router.py
+│   │       ├── jobs_router.py
+│   │       ├── applications_router.py
+│   │       ├── interviews_router.py
+│   │       ├── dashboard_router.py
+│   │       └── profile_router.py
+│   ├── data/
+│   │   ├── smart_resume_analyzer.db        # Pre-initialized & seeded SQLite database
+│   │   └── uploads/                        # Uploaded CV files
+│   └── tests/
+│       └── test_api.py                     # End-to-end automated API test suite
+└── react_native_app/                       # React Native CLI (JSX) — converted from flutter_app/
+    ├── package.json
+    ├── index.js / App.jsx                  # App entry & strict role-based workspace routing (main.dart)
+    ├── android/ · ios/                     # Native projects (React Native 0.88.1)
+    └── src/
+        ├── theme/appTheme.js               # app_theme.dart
+        ├── config/                         # apiConfig.js, constants.js
+        ├── models/models.js                # models.dart
+        ├── services/apiService.js          # api_service.dart
+        ├── context/AuthContext.jsx         # providers/auth_provider.dart
+        ├── navigation/Navigator.jsx        # MaterialPageRoute push / pop
+        ├── components/                     # AppShell.jsx, ui.jsx (ui_components.dart) + Material equivalents
+        ├── workspaces/                     # HrWorkspace.jsx, JobseekerWorkspace.jsx (main.dart)
+        └── screens/
+            ├── auth/                       # Login, Role Selection, Register (+ Recovery Code), Forgot Password
+            ├── hr/                         # Dashboard, Post Job, Manage Jobs, CV Analyzer (3 tabs), Report & Audit, AI Interviews, Results
+            ├── jobseeker/                  # Dashboard, Browse Jobs, Upload CV, My Applications (+ Correction), AI Interview Runner, Profile
+            └── shared/                     # Settings & University References
 ```
 
-## Status
+---
 
-UI design and database design complete. Implementation in progress.
+## Quick Start
 
-## Author
+### 1. Set Up MySQL Database
+1. Import the MySQL schema (`smart_resume_analyzer` database with all 11 tables and `UNIQUE(job_id, candidate_id)` constraint):
+```bash
+mysql -u root -p < backend/app/schema_mysql.sql
+```
+2. Copy `backend/.env.example` to `backend/.env` and fill in your MySQL credentials:
+```env
+SRA_DB_ENGINE=mysql
+MYSQL_HOST=127.0.0.1
+MYSQL_PORT=3306
+MYSQL_USER=root
+MYSQL_PASSWORD=your_mysql_password
+MYSQL_DATABASE=smart_resume_analyzer
+```
+*(Note: If `SRA_DB_ENGINE=sqlite` is used instead, the app falls back to the pre-seeded local SQLite database for instant offline testing.)*
 
-Sammar — [GitHub](https://github.com/sammar-abbas-shah) · [LinkedIn](https://linkedin.com/in/sammar-abbas-372359289)
+
+### 1. Run the Python FastAPI Backend
+```bash
+cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python run.py
+```
+- API runs at `http://localhost:8000`
+- Interactive Swagger docs: `http://localhost:8000/docs`
+- Run automated tests: `python tests/test_api.py`
+
+### 2. Run the React Native App (React Native CLI)
+```bash
+cd react_native_app
+npm install
+# Phone connected over USB (USB debugging on): let the phone reach the backend on this PC
+adb reverse tcp:8000 tcp:8000
+npx react-native run-android
+```
+*(The app uses `http://127.0.0.1:8000`, the same default as the Flutter app. With `adb reverse` that address on the phone reaches the backend on your PC. To use Wi-Fi instead, set `API_BASE_URL` in `react_native_app/src/config/apiConfig.js` to `http://YOUR_PC_IP:8000`. Full details: `react_native_app/README.md`.)*
+
+### 3. Retrain the ML Model (Optional — Already Pre-Trained)
+The model is already trained on `Resume/Resume.csv` (2,484 resumes, 24 categories; **69.33% Top-1 Accuracy**, **87.73% Top-3 Accuracy**, **66.71% Macro F1**). To retrain on updated data:
+```bash
+python ml/train_model.py /path/to/Resume.csv ml/artifacts
+```
+
+---
+
+## Demo Accounts
+You can also use the one-click **HR / Recruiter** and **Jobseeker** demo buttons on the Sign In screen:
+- **HR / Recruiter:** `ayesha.khan@example.com` / `Password123` (Recovery code: `HR-DEMO-2026`)
+- **Jobseeker:** `hamza.tariq@example.com` / `Password123` (Recovery code: `JS-DEMO-2026`)
+
+
+## v2.0 Upgrades (Multi-Company, Normalized CV Database & Dual Analyzers)
+
+1. **Multi-Company Support & Company Logos**:
+   - Multiple companies can register (`POST /api/auth/register`), upload a custom logo (`POST /api/auth/company-logo`), and log in with their own company branding shown across the top bar, HR dashboard, and every job card.
+   - Seeded company demo accounts: **TechLogix** (`ayesha.khan@example.com`), **CodeWorks** (`bilal.hr@codeworks.com`), **Insight Labs** (`zainab.hr@insightlabs.com`) — all password `Password123`.
+2. **Jobseeker Dashboard — Universal CV Analyzer & All-Jobs Matching**:
+   - Upload any-format CV (`POST /api/cv/upload-and-analyze`) to extract all sections and compute live **AI Matching Percentage** below **every open job** across all companies, with a one-tap **Apply Now** button (`POST /api/cv/quick-apply/{job_id}`).
+3. **Normalized Database — Dedicated Table Per CV Section** (`schema_mysql.sql` & `schema.sql`):
+   - `companies`, `candidate_cvs`, `cv_personal_info`, `cv_education`, `cv_experiences`, `cv_skills`, `cv_certifications`, `cv_projects`, `cv_languages`, `cv_awards`, and `requirement_fulfillment_reports`.
+4. **Dedicated Analyzer #2 — Company Requirement Fulfillment Analyzer**:
+   - `backend/app/services/requirement_fulfillment_analyzer.py` + `POST /api/cv/check-fulfillment` strictly evaluates whether an applicant fulfills all mandatory company requirements (`FULFILLS_REQUIREMENTS`, `PENDING_HR_VERIFICATION`, or `DOES_NOT_FULFILL`) with an explicit PASS/FAIL checklist.

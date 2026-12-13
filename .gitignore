@@ -1,4 +1,29 @@
-.DS_Store
-Thumbs.db
+# Dependencies and build output (reinstall with npm install / pip install)
 node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+react_native_app/android/build/
+react_native_app/android/app/build/
+react_native_app/android/.gradle/
+react_native_app/android/.kotlin/
+react_native_app/android/local.properties
+react_native_app/ios/Pods/
+react_native_app/ios/build/
+.vscode/
+
+# Secrets
 .env
+
+# Local data: the backend creates and seeds a fresh database on first run
+backend/data/*.db
+backend/data/uploads/*
+!backend/data/uploads/.gitkeep
+
+# Local backups and the upload script
+_backup_*.zip
+upload_to_github.sh
+
+# Android native build cache
+react_native_app/android/app/.cxx/
