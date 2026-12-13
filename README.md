@@ -2,6 +2,20 @@
 
 Complete full-stack recruitment platform built with **React Native CLI (JSX)** (Android & iOS — converted from the original Flutter frontend), **Python FastAPI**, **SQLite**, and a **trained NLP/ML resume classification & matching model** trained on your uploaded `Resume.csv` dataset (2,484 resumes across 24 job categories).
 
+## App Screens
+
+One hiring story, from HR posting a job to the candidate being selected. These are real screenshots of the running app; the full walkthrough is in [`docs/Smart Resume Analyzer - App Walkthrough.pdf`](docs/Smart%20Resume%20Analyzer%20-%20App%20Walkthrough.pdf).
+
+| Sign in | HR dashboard | Post a job | AI CV analysis |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screens/01-sign-in.jpg" width="190" alt="Sign in screen with company and jobseeker demo logins"> | <img src="docs/screens/02-hr-dashboard.jpg" width="190" alt="HR dashboard with jobs, applications and notifications"> | <img src="docs/screens/03-post-a-job.jpg" width="190" alt="HR posting a job with its requirements"> | <img src="docs/screens/04-ai-cv-analysis.jpg" width="190" alt="Automatic AI CV analysis showing a 93% match, eligible"> |
+| Login, sign-up and demo accounts | Company overview for HR | Requirements become the AI's rulebook | Uploaded CV checked in seconds |
+
+| HR CV report | AI interview | Interview score | Selected |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/screens/05-hr-cv-report.jpg" width="190" alt="HR CV analysis and audit report"> | <img src="docs/screens/06-ai-interview.jpg" width="190" alt="Timed AI interview question"> | <img src="docs/screens/07-interview-score.jpg" width="190" alt="Interview report with a 9 out of 10 score"> | <img src="docs/screens/08-selected.jpg" width="190" alt="Candidate application marked Selected"> |
+| Match, reasons and HR decision | Timed questions from the CV | Answers scored instantly | Final decision with full history |
+
 ## Visual Identity
 Preserves the exact theme and layout from `Smart_Resume_Analyzer_UI_Screens.pdf`:
 - Primary Emerald (`#2EB67D`), Dark Emerald (`#137A4D`), Soft Mint (`#E6F7EE`)
@@ -16,6 +30,7 @@ Preserves the exact theme and layout from `Smart_Resume_Analyzer_UI_Screens.pdf`
 ```text
 smart_resume_analyzer_project/
 ├── README.md
+├── docs/                                   # Pitch decks, app walkthrough PDF and README screenshots
 ├── ml/
 │   ├── train_model.py                      # Trains TF-IDF + Multinomial Logistic Regression on Resume.csv
 │   └── artifacts/
