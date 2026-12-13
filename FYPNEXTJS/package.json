@@ -1,0 +1,28 @@
+{
+  "name": "smart-resume-analyzer",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1",
+    "lint": "eslint .",
+    "test:api": "node scripts/test-api.cjs",
+    "test:browser": "playwright test",
+    "test:brave": "playwright test -c playwright.brave.config.cjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.89.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=24"
+  }
+}

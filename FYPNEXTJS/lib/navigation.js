@@ -1,0 +1,27 @@
+export const navigation = {
+  hr: [
+    ["dashboard", "Dashboard", "Workspace"],
+    ["post-job", "Post a Job", "Workspace"],
+    ["manage-jobs", "Manage Jobs", "Workspace"],
+    ["all-applicants", "All Applicants", "Workspace"],
+    ["cv-analyzer", "CV Analyzer", "Candidate Review"],
+    ["eligible-cvs", "Eligible CVs", "Candidate Review"],
+    ["rejected-cvs", "Rejected CVs", "Candidate Review"],
+    ["pending-review", "Pending Review", "Candidate Review"],
+    ["manual-audit", "Manual Audit", "Candidate Review"],
+    ["ai-interviews", "AI Interviews", "Interviews"],
+    ["interview-results", "Interview Results", "Interviews"],
+    ["settings", "Settings", "Account"],
+  ],
+  jobseeker: [
+    ["dashboard", "Dashboard", "Workspace"],
+    ["browse-jobs", "Browse Jobs", "Workspace"],
+    ["my-applications", "My Applications", "Workspace"],
+    ["upload-cv", "Upload CV", "My Resume"],
+    ["my-cv-analysis", "My CV Analysis", "My Resume"],
+    ["ai-interview", "AI Interview", "Interviews"],
+    ["interview-history", "Interview History", "Interviews"],
+    ["profile", "My Profile", "Account"],
+    ["settings", "Settings", "Account"],
+  ],
+};
